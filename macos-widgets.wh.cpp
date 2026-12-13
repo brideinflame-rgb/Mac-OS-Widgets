@@ -211,6 +211,21 @@ If you enjoy MacOS Widgets, you can support its development with a Pix donation:
 - showGrid: false
   $name: "Show the grid while dragging"
   $name:pt-BR: "Mostrar a grade ao arrastar"
+- monitor: "main"
+  $name: "Screen for the widgets"
+  $name:pt-BR: "Tela dos widgets"
+  $description: "The other screens are counted from left to right. If that screen isn't connected, the widgets stay on the main one"
+  $description:pt-BR: "As outras telas contam da esquerda para a direita. Se essa tela não estiver ligada, os widgets ficam na principal"
+  $options:
+  - main: "Main screen"
+  - screen2: "Screen 2"
+  - screen3: "Screen 3"
+  - screen4: "Screen 4"
+  $options:pt-BR:
+  - main: "Tela principal"
+  - screen2: "Tela 2"
+  - screen3: "Tela 3"
+  - screen4: "Tela 4"
 - liveGlass: true
   $name: "Live glass"
   $name:pt-BR: "Vidro ao vivo"
@@ -961,6 +976,12 @@ static const TrRow kTr[] = {
     {{L"Os widgets deixam de ser arrastados", L"Widgets can no longer be dragged", L"Los widgets dejan de poder arrastrarse", L"Les widgets ne peuvent plus être déplacés", L"Widgets lassen sich nicht mehr ziehen", L"I widget non si possono più trascinare", L"小组件将无法拖动"}},
     {{L"Mostrar a grade ao arrastar", L"Show the grid while dragging", L"Mostrar la cuadrícula al arrastrar", L"Afficher la grille pendant le glissement", L"Raster beim Ziehen anzeigen", L"Mostra la griglia durante il trascinamento", L"拖动时显示网格"}},
     {{L"Ao arrastar um widget, todas as casas aparecem de leve; a casa onde ele vai ficar aparece sempre", L"While dragging a widget, all cells show faintly; the cell where it will go always shows", L"Al arrastrar un widget, todas las celdas se ven tenues; la celda donde quedará se ve siempre", L"Pendant le glissement d'un widget, toutes les cases apparaissent légèrement ; celle où il ira apparaît toujours", L"Beim Ziehen eines Widgets erscheinen alle Felder leicht; das Feld, in dem es landet, immer", L"Trascinando un widget, tutte le caselle appaiono tenui; quella in cui andrà appare sempre", L"拖动小组件时会淡淡显示所有格子；其目标格子始终显示"}},
+    {{L"Tela dos widgets", L"Screen for the widgets", L"Pantalla de los widgets", L"Écran des widgets", L"Bildschirm der Widgets", L"Schermo dei widget", L"小组件所在屏幕"}},
+    {{L"As outras telas contam da esquerda para a direita. Se essa tela não estiver ligada, os widgets ficam na principal", L"The other screens are counted from left to right. If that screen isn't connected, the widgets stay on the main one", L"Las otras pantallas se cuentan de izquierda a derecha. Si esa pantalla no está conectada, los widgets se quedan en la principal", L"Les autres écrans sont comptés de gauche à droite. Si cet écran n'est pas branché, les widgets restent sur l'écran principal", L"Die anderen Bildschirme werden von links nach rechts gezählt. Ist dieser Bildschirm nicht angeschlossen, bleiben die Widgets auf dem Hauptbildschirm", L"Gli altri schermi si contano da sinistra a destra. Se quello schermo non è collegato, i widget restano su quello principale", L"其他屏幕从左到右计数。如果该屏幕未连接，小组件会留在主屏幕上"}},
+    {{L"Tela principal", L"Main screen", L"Pantalla principal", L"Écran principal", L"Hauptbildschirm", L"Schermo principale", L"主屏幕"}},
+    {{L"Tela 2", L"Screen 2", L"Pantalla 2", L"Écran 2", L"Bildschirm 2", L"Schermo 2", L"屏幕 2"}},
+    {{L"Tela 3", L"Screen 3", L"Pantalla 3", L"Écran 3", L"Bildschirm 3", L"Schermo 3", L"屏幕 3"}},
+    {{L"Tela 4", L"Screen 4", L"Pantalla 4", L"Écran 4", L"Bildschirm 4", L"Schermo 4", L"屏幕 4"}},
     {{L"Vidro ao vivo", L"Live glass", L"Vidrio en vivo", L"Verre en direct", L"Live-Glas", L"Vetro dal vivo", L"实时玻璃"}},
     {{L"Ligado: vídeos e papéis de parede animados aparecem no vidro, mas usa mais o PC e os widgets somem de prints. Desligado: o vidro mostra o papel de parede e os ícones, mais leve", L"On: videos and animated wallpapers show in the glass, but it uses more of the PC and widgets vanish from screenshots. Off: the glass shows the wallpaper and the icons, lighter", L"Activado: los videos y fondos animados aparecen en el vidrio, pero usa más el PC y los widgets desaparecen de las capturas. Desactivado: el vidrio muestra el fondo y los iconos, más ligero", L"Activé : les vidéos et fonds d'écran animés apparaissent dans le verre, mais cela sollicite davantage le PC et les widgets disparaissent des captures. Désactivé : le verre montre le fond d'écran et les icônes, plus léger", L"An: Videos und animierte Hintergründe erscheinen im Glas, aber es belastet den PC mehr und Widgets fehlen auf Screenshots. Aus: Das Glas zeigt Hintergrund und Symbole, ressourcenschonender", L"Attivo: video e sfondi animati appaiono nel vetro, ma usa di più il PC e i widget spariscono dagli screenshot. Disattivo: il vetro mostra lo sfondo e le icone, più leggero", L"开启：玻璃中会显示视频和动态壁纸，但更占用电脑资源，且小组件不会出现在截图中。关闭：玻璃显示壁纸和图标，更轻量"}},
     {{L"Cor de destaque", L"Accent color", L"Color de realce", L"Couleur d'accentuation", L"Akzentfarbe", L"Colore principale", L"强调色"}},
@@ -1399,6 +1420,8 @@ static const CfgOpt kOptLanguage[] = {{L"auto", L"Automático (o do Windows)"}, 
                                       {L"zh", L"中文（简体）"}};
 static const CfgOpt kOptClockStyle[] = {{L"both", L"Ponteiros e digital"}, {L"analog", L"Ponteiros"}, {L"digital", L"Digital"}};
 static const CfgOpt kOptTempUnit[] = {{L"c", L"Celsius (°C)"}, {L"f", L"Fahrenheit (°F)"}};
+static const CfgOpt kOptMonitor[] = {{L"main", L"Tela principal"}, {L"screen2", L"Tela 2"}, {L"screen3", L"Tela 3"},
+                                     {L"screen4", L"Tela 4"}};
 
 static const CfgItem kCfgItems[] = {
     {SEC_WIDGETS, kCfgGroup, L"#g.widgets", L"Na área de trabalho", nullptr, L"", false, 0, 0, nullptr, nullptr, 0},
@@ -1439,6 +1462,9 @@ static const CfgItem kCfgItems[] = {
     {SEC_BEHAVIOR, kCfgToggle, L"showGrid", L"Mostrar a grade ao arrastar",
      L"Ao arrastar um widget, todas as casas aparecem de leve; a casa onde ele vai ficar aparece sempre", L"0", false, 0, 1,
      nullptr, nullptr, 0},
+    {SEC_BEHAVIOR, kCfgChoice, L"monitor", L"Tela dos widgets",
+     L"As outras telas contam da esquerda para a direita. Se essa tela não estiver ligada, os widgets ficam na principal",
+     L"main", false, 0, 0, nullptr, CFG_OPTS(kOptMonitor)},
     {SEC_BEHAVIOR, kCfgToggle, L"liveGlass", L"Vidro ao vivo",
      L"Ligado: vídeos e papéis de parede animados aparecem no vidro, mas usa mais o PC e os widgets somem de prints. Desligado: o "
      L"vidro mostra o papel de parede e os ícones, mais leve",
@@ -1776,6 +1802,7 @@ static int CfgInt(PCWSTR key, int lo, int hi) { return std::clamp(_wtoi(CfgNow(k
 
 static std::atomic<bool> g_liveGlassOn{true};  // the "Vidro ao vivo" setting, for the glass thread
 static std::atomic<bool> g_ddaOn{false};        // the live glass' screen duplication is working (else a 1-second capture)
+static std::atomic<int> g_monitorPick{1};       // the "Tela dos widgets" setting: 1 the main screen, 2-4 the others
 
 static void LoadSettings() {
     Settings s;
@@ -1822,6 +1849,10 @@ static void LoadSettings() {
     s.longitude = SanitizeCoord(CfgNow(L"longitude"), L"");
     s.lockPosition = CfgInt(L"lockPosition", 0, 1) != 0;
     s.showGrid = CfgInt(L"showGrid", 0, 1) != 0;
+    {
+        std::wstring mon = CfgNow(L"monitor");
+        g_monitorPick = mon == L"screen2" ? 2 : mon == L"screen3" ? 3 : mon == L"screen4" ? 4 : 1;
+    }
     s.showCalendar = CfgInt(L"showCalendar", 0, 1) != 0;
     s.showWorld = CfgInt(L"showWorld", 0, 1) != 0;
     s.showSun = CfgInt(L"showSun", 0, 1) != 0;
@@ -8367,7 +8398,7 @@ static void DrawSettings(Widget* wd) {
 // ---------- Changing values ----------
 
 static bool IsStructural(PCWSTR key) {
-    return (!wcsncmp(key, L"show", 4) && wcscmp(key, L"showGrid")) || !wcscmp(key, L"liveGlass");
+    return (!wcsncmp(key, L"show", 4) && wcscmp(key, L"showGrid")) || !wcscmp(key, L"liveGlass") || !wcscmp(key, L"monitor");
 }
 
 // The new value reaches the widgets (now, or every 80 ms while a slider is dragged)
@@ -9074,10 +9105,62 @@ static void CALLBACK OnForeground(HWINEVENTHOOK, DWORD, HWND h, LONG obj, LONG, 
 }
 
 // ---------------------------------------------------------------------------
-// The grid: cells of 164 DIPs with 16 between them, from the top-left of the main screen's work area.
+// The grid: cells of 164 DIPs with 16 between them, from the top-left of the work area of the widgets' screen.
 // A medium widget covers 2 × 1 cells, a large one 2 × 2.
 // ---------------------------------------------------------------------------
 
+
+// The screen the widgets live on ("Tela dos widgets"): the main one, or the others counted from left to right (then
+// top to bottom). One that isn't connected (or no longer is) means the main one. The glass thread reads g_widgetMon
+static std::atomic<HMONITOR> g_widgetMon{nullptr};
+struct MonitorEntry {
+    HMONITOR h;
+    RECT r;
+};
+static BOOL CALLBACK CollectMonitor(HMONITOR h, HDC, LPRECT r, LPARAM lp) {
+    ((std::vector<MonitorEntry>*)lp)->push_back({h, *r});
+    return TRUE;
+}
+static HMONITOR WidgetMonitor() {
+    HMONITOR primary = MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY);
+    HMONITOR pick = primary;
+    int n = g_monitorPick;
+    if (n > 1) {
+        std::vector<MonitorEntry> all;
+        EnumDisplayMonitors(nullptr, nullptr, CollectMonitor, (LPARAM)&all);
+        std::vector<MonitorEntry> others;
+        for (const MonitorEntry& m : all)
+            if (m.h != primary) others.push_back(m);
+        std::stable_sort(others.begin(), others.end(), [](const MonitorEntry& a, const MonitorEntry& b) {
+            return a.r.left != b.r.left ? a.r.left < b.r.left : a.r.top < b.r.top;
+        });
+        if (n - 2 < (int)others.size()) pick = others[n - 2].h;
+    }
+    g_widgetMon = pick;
+    return pick;
+}
+// The work area of the widgets' screen (without the taskbar and the bars that reserve room)
+static RECT WidgetWorkArea(HMONITOR* mon = nullptr) {
+    HMONITOR m = WidgetMonitor();
+    if (mon) *mon = m;
+    MONITORINFO mi = {sizeof(mi)};
+    if (GetMonitorInfoW(m, &mi)) return mi.rcWork;
+    RECT r;
+    SystemParametersInfoW(SPI_GETWORKAREA, 0, &r, 0);
+    return r;
+}
+// A screen's scale: the main one keeps the system's (as always); another one may have its own
+static float MonitorScale(HMONITOR m) {
+    if (!m || m == MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY)) return GetDpiForSystem() / 96.0f;
+    using GetDpiForMonitorFn = HRESULT(WINAPI*)(HMONITOR, int, UINT*, UINT*);
+    static GetDpiForMonitorFn fn = [] {
+        HMODULE h = LoadLibraryExW(L"shcore.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        return h ? (GetDpiForMonitorFn)(void*)GetProcAddress(h, "GetDpiForMonitor") : nullptr;
+    }();
+    UINT x = 0, y = 0;
+    if (fn && SUCCEEDED(fn(m, 0 /* MDT_EFFECTIVE_DPI */, &x, &y)) && x) return x / 96.0f;
+    return GetDpiForSystem() / 96.0f;
+}
 
 struct Grid {
     RECT work;
@@ -9086,8 +9169,9 @@ struct Grid {
 };
 static Grid GridNow() {
     Grid g;
-    SystemParametersInfoW(SPI_GETWORKAREA, 0, &g.work, 0);
-    g.sc = GetDpiForSystem() / 96.0f;
+    HMONITOR mon;
+    g.work = WidgetWorkArea(&mon);
+    g.sc = MonitorScale(mon);
     float w = (g.work.right - g.work.left) / g.sc - 2 * kEdge + kGap, h = (g.work.bottom - g.work.top) / g.sc - 2 * kEdge + kGap;
     g.cols = std::max(1, (int)(w / (kCell + kGap)));
     g.rows = std::max(1, (int)(h / (kCell + kGap)));
@@ -10427,7 +10511,7 @@ static RECT g_lastWork = {};
 
 static void CreateWidgets() {
     g_ui = GetSettings();
-    SystemParametersInfoW(SPI_GETWORKAREA, 0, &g_lastWork, 0);
+    g_lastWork = WidgetWorkArea();
     for (const WidgetDef& d : kWidgetDefs)
         if (CfgNow(d.showKey) == L"1") CreateWidget(d.kind, d.key, d.size, d.col, d.row);
     PlaceAtDesktop();
@@ -10998,6 +11082,7 @@ struct Duplication {
     ComPtr<ID3D11Texture2D> last, stage;  // the last frame (kept for later), and a small one to read pixels back
     int stageW = 0, stageH = 0;
     RECT out = {};  // the monitor, in screen pixels
+    HMONITOR mon = nullptr;  // which one
 };
 
 static bool OpenDuplication(Duplication& d) {
@@ -11008,8 +11093,9 @@ static bool OpenDuplication(Duplication& d) {
     auto factory = dxgi ? (HRESULT(WINAPI*)(REFIID, void**))(void*)GetProcAddress(dxgi, "CreateDXGIFactory1") : nullptr;
     ComPtr<IDXGIFactory1> f;
     if (!create || !factory || FAILED(factory(__uuidof(IDXGIFactory1), (void**)f.GetAddressOf()))) return false;
-    // The main monitor (where the grid is), on whichever GPU drives it
-    HMONITOR primary = MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY);
+    // The widgets' monitor (where the grid is), on whichever GPU drives it
+    HMONITOR primary = g_widgetMon.load();
+    if (!primary) primary = MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY);
     ComPtr<IDXGIAdapter1> a;
     for (UINT i = 0; f->EnumAdapters1(i, &a) != DXGI_ERROR_NOT_FOUND; i++, a.Reset()) {
         ComPtr<IDXGIOutput> o;
@@ -11029,6 +11115,7 @@ static bool OpenDuplication(Duplication& d) {
                 return false;
             }
             d.out = od.DesktopCoordinates;
+            d.mon = primary;
             return true;
         }
     }
@@ -11087,6 +11174,10 @@ static void GlassThread() {
             continue;
         }
         ULONGLONG now = GetTickCount64();
+        if (d.dup && g_widgetMon.load() && d.mon != g_widgetMon.load()) {
+            d = Duplication{};  // the widgets moved to another screen: that one is read instead
+            retryAt = 0;
+        }
         if (!d.dup) {
             g_ddaOn = false;
             if (now < retryAt) {
@@ -11456,10 +11547,11 @@ static LRESULT CALLBACK AppMsgProc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp
             } else if (wp == kTimerSecond) {
                 UpdateSystemStats();
                 if (g_ui.showScreenTime) TrackUsage();
-                RECT work;
-                SystemParametersInfoW(SPI_GETWORKAREA, 0, &work, 0);
+                RECT work = WidgetWorkArea();
                 if (!EqualRect(&work, &g_lastWork) && !g_drag.wd && g_springs.empty()) {
-                    RebuildWidgets();  // the taskbar or a bar changed the work area: the grid moved
+                    // the taskbar or a bar changed the work area, or the widgets' screen was connected or
+                    // disconnected: the grid moved
+                    RebuildWidgets();
                     return 0;
                 }
                 if (!g_drag.wd && WidgetsBelowDesktop()) PlaceAtDesktop();
