@@ -86,6 +86,11 @@ O endereço padrão do Home Assistant é `http://`, então o token passa sem cri
 
 Notas e lembretes ficam em `Documentos\MacOS Widgets` (pasta `Notes` e `Reminders.txt`), criados só quando você salva o primeiro; eles continuam lá se o mod for removido.
 
+## Comunidade
+Entre no servidor do Discord **Windhawk Mods by Thiago** para ver as novidades, tirar dúvidas e mostrar o seu desktop:
+
+**[Entrar no Discord](https://discord.gg/RVXwxDtMPS)**
+
 ## Apoie o projeto
 Se você gosta do MacOS Widgets, pode apoiar o desenvolvimento com uma doação via Pix:
 

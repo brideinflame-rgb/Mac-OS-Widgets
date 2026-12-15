@@ -86,6 +86,11 @@ The default Home Assistant address is plain `http://`, so the token travels unen
 
 Notes and reminders are saved in `Documents\MacOS Widgets` (`Notes` folder and `Reminders.txt`), created only when you save the first one; they stay when the mod is removed.
 
+## Community
+Join the **Windhawk Mods by Thiago** Discord server for news, help and to share your setup:
+
+**[Join on Discord](https://discord.gg/RVXwxDtMPS)**
+
 ## Support the project
 If you enjoy MacOS Widgets, you can support its development with a Pix donation:
 
