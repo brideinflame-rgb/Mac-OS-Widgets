@@ -24,7 +24,7 @@ A [Windhawk](https://windhawk.net) mod that brings macOS 27-style desktop widget
 | Widget | What it shows |
 |---|---|
 | **Clock** | Time and date, with hands, digital or both |
-| **Weather** | Now, the next hours and the next days (Open-Meteo, no API key); the moon at night |
+| **Weather** | Now, the next hours and the next days (Open-Meteo, no API key); the moon at night; °C and km/h or °F and mph |
 | **Music** | What's playing, with the cover and previous / play-pause / next; a click opens the player |
 | **System** | CPU, GPU, memory and drive C: |
 | **Calendar** | Today, the month and the next events from iCal links or .ics files |

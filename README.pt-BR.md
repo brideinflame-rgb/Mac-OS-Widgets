@@ -24,7 +24,7 @@ Um mod do [Windhawk](https://windhawk.net) que traz para o Windows 11 os widgets
 | Widget | O que mostra |
 |---|---|
 | **Relógio** | Hora e data, com ponteiros, digital ou os dois |
-| **Tempo** | Agora, as próximas horas e os próximos dias (Open-Meteo, sem chave); a lua à noite |
+| **Tempo** | Agora, as próximas horas e os próximos dias (Open-Meteo, sem chave); a lua à noite; °C e km/h ou °F e mph |
 | **Música** | O que está tocando, com a capa e anterior / tocar-pausar / próxima; um clique abre o player |
 | **Sistema** | CPU, GPU, memória e disco C: |
 | **Calendário** | Hoje, o mês e os próximos eventos de links iCal ou arquivos .ics |

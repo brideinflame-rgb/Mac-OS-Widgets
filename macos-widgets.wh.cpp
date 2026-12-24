@@ -2,7 +2,7 @@
 // @id              macos-widgets
 // @name            MacOS Widgets
 // @description     macOS 27-style Liquid Glass desktop widgets, running in their own process (not inside Explorer)
-// @version         1.0.0
+// @version         1.1.0
 // @author          Thiago Silva
 // @github          https://github.com/brideinflame-rgb
 // @homepage        https://github.com/brideinflame-rgb/Mac-OS-Widgets
@@ -29,7 +29,7 @@ desktop down.
 In up to four sizes (small, medium, large and extra large, a portrait size as in macOS 27):
 - **Clock**: time and date, with hands, digital or both (right-click the Clock).
 - **Weather**: temperature now, the next hours and the next days (Open-Meteo, no API key). The moon at night. A click on
-  it the first time asks for your city.
+  it the first time asks for your city. Celsius and km/h or Fahrenheit and mph (automatic follows the region of Windows).
 - **Music**: what's playing, with the cover, previous / play-pause / next. A click opens the player.
 - **System**: CPU, GPU, memory and drive C:; the large size adds memory and disk in GB, processors and processes.
 - **Calendar**: today, the month and the next events from iCal links or .ics files (right-click > Import Calendar).
@@ -54,6 +54,7 @@ In up to four sizes (small, medium, large and extra large, a portrait size as in
   brands); a tap turns them on and off. Favorites are chosen from a list.
 
 Clock, Weather, Music and System start on; the others are turned on by right-clicking any widget or in Settings > Widgets.
+The widgets go on the main screen by default; Settings > Behavior > Screen for the widgets moves them to another one.
 
 The notes and reminders folder (Documents\MacOS Widgets, or the one chosen in the settings) is only created when the first
 note or reminder is saved. It's yours: it stays when the mod is disabled or removed.
@@ -339,6 +340,19 @@ If you enjoy MacOS Widgets, you can support its development with a Pix donation:
 - longitude: ""
   $name: "Weather - longitude"
   $name:pt-BR: "Tempo - longitude"
+- weatherUnit: "auto"
+  $name: "Weather - units"
+  $name:pt-BR: "Tempo - unidades"
+  $description: "Automatic follows the region of Windows: Fahrenheit and mph where the US system is used"
+  $description:pt-BR: "Automático segue a região do Windows: Fahrenheit e mph onde se usa o sistema americano"
+  $options:
+  - auto: "Automatic (Windows)"
+  - c: "Celsius and km/h"
+  - f: "Fahrenheit and mph"
+  $options:pt-BR:
+  - auto: "Automático (Windows)"
+  - c: "Celsius e km/h"
+  - f: "Fahrenheit e mph"
 - worldCity1: "Pacific Standard Time"
   $name: "World Clock - city 1 (Windows time zone)"
   $name:pt-BR: "Relógio Mundial - cidade 1 (fuso do Windows)"
@@ -778,6 +792,7 @@ struct Settings {
     bool showHome = false;
     std::wstring haUrl, haToken, haEntities;
     bool showSensors = false, fahrenheit = false;
+    bool weatherF = false;  // Tempo in Fahrenheit and mph
     int sensorSlots[8] = {};
 };
 
@@ -1066,6 +1081,10 @@ static const TrRow kTr[] = {
     {{L"Espaço 7", L"Slot 7", L"Espacio 7", L"Emplacement 7", L"Platz 7", L"Spazio 7", L"位置 7"}},
     {{L"Só no extra-grande", L"Extra large only", L"Solo en extragrande", L"Très grand uniquement", L"Nur bei extragroß", L"Solo extra grande", L"仅超大号"}},
     {{L"Espaço 8", L"Slot 8", L"Espacio 8", L"Emplacement 8", L"Platz 8", L"Spazio 8", L"位置 8"}},
+    {{L"Unidades", L"Units", L"Unidades", L"Unités", L"Einheiten", L"Unità", L"单位"}},
+    {{L"Automático segue a região do Windows: Fahrenheit e mph onde se usa o sistema americano", L"Automatic follows the region of Windows: Fahrenheit and mph where the US system is used", L"Automático sigue la región de Windows: Fahrenheit y mph donde se usa el sistema estadounidense", L"Automatique suit la région de Windows : Fahrenheit et mph là où le système américain est utilisé", L"Automatisch folgt der Region von Windows: Fahrenheit und mph, wo das US-System verwendet wird", L"Automatico segue la regione di Windows: Fahrenheit e mph dove si usa il sistema statunitense", L"自动跟随 Windows 的区域：使用美制单位的地区显示华氏度和英里/小时"}},
+    {{L"Celsius e km/h", L"Celsius and km/h", L"Celsius y km/h", L"Celsius et km/h", L"Celsius und km/h", L"Celsius e km/h", L"摄氏度和公里/小时"}},
+    {{L"Fahrenheit e mph", L"Fahrenheit and mph", L"Fahrenheit y mph", L"Fahrenheit et mph", L"Fahrenheit und mph", L"Fahrenheit e mph", L"华氏度和英里/小时"}},
     {{L"Temperatura em", L"Temperature in", L"Temperatura en", L"Température en", L"Temperatur in", L"Temperatura in", L"温度单位"}},
     {{L"A da CPU vem do LibreHardwareMonitor aberto (de graça, roda como administrador). Sem ele, a zona térmica ACPI, que em muitos PCs é da placa-mãe e não do processador (o widget marca \"ACPI\")", L"The CPU's comes from LibreHardwareMonitor running (free, runs as administrator). Without it, the ACPI thermal zone, which on many PCs belongs to the motherboard, not the processor (the widget marks it \"ACPI\")", L"La de la CPU viene de LibreHardwareMonitor abierto (gratis, se ejecuta como administrador). Sin él, la zona térmica ACPI, que en muchos PC es de la placa base y no del procesador (el widget marca \"ACPI\")", L"Celle du processeur vient de LibreHardwareMonitor ouvert (gratuit, s'exécute en administrateur). Sans lui, la zone thermique ACPI, qui sur beaucoup de PC est celle de la carte mère et non du processeur (le widget indique \"ACPI\")", L"Die CPU-Temperatur kommt vom laufenden LibreHardwareMonitor (kostenlos, läuft als Administrator). Ohne ihn die ACPI-Thermalzone, die bei vielen PCs zum Mainboard und nicht zum Prozessor gehört (das Widget markiert sie mit \"ACPI\")", L"Quella della CPU arriva da LibreHardwareMonitor aperto (gratuito, si esegue come amministratore). Senza di esso, la zona termica ACPI, che su molti PC è della scheda madre e non del processore (il widget indica \"ACPI\")", L"CPU 温度来自正在运行的 LibreHardwareMonitor（免费，需以管理员身份运行）。没有它时使用 ACPI 热区，在许多电脑上它是主板的温度而非处理器的（小组件会标记 \"ACPI\"）"}},
     {{L"Pasta das fotos", L"Photos folder", L"Carpeta de fotos", L"Dossier des photos", L"Fotoordner", L"Cartella delle foto", L"照片文件夹"}},
@@ -1420,6 +1439,7 @@ static const CfgOpt kOptLanguage[] = {{L"auto", L"Automático (o do Windows)"}, 
                                       {L"zh", L"中文（简体）"}};
 static const CfgOpt kOptClockStyle[] = {{L"both", L"Ponteiros e digital"}, {L"analog", L"Ponteiros"}, {L"digital", L"Digital"}};
 static const CfgOpt kOptTempUnit[] = {{L"c", L"Celsius (°C)"}, {L"f", L"Fahrenheit (°F)"}};
+static const CfgOpt kOptWeatherUnit[] = {{L"auto", L"Automático (o do Windows)"}, {L"c", L"Celsius e km/h"}, {L"f", L"Fahrenheit e mph"}};
 static const CfgOpt kOptMonitor[] = {{L"main", L"Tela principal"}, {L"screen2", L"Tela 2"}, {L"screen3", L"Tela 3"},
                                      {L"screen4", L"Tela 4"}};
 
@@ -1519,6 +1539,10 @@ static const CfgItem kCfgItems[] = {
     {SEC_WEATHER, kCfgText, L"city", L"Nome da cidade", L"O nome que aparece no widget", L"", false, 0, 0, nullptr, nullptr, 0},
     {SEC_WEATHER, kCfgText, L"latitude", L"Latitude", L"Por exemplo -23.55", L"", false, 0, 0, nullptr, nullptr, 0},
     {SEC_WEATHER, kCfgText, L"longitude", L"Longitude", L"Por exemplo -46.63", L"", false, 0, 0, nullptr, nullptr, 0},
+    {SEC_WEATHER, kCfgGroup, L"#g.wunits", L"Unidades", nullptr, L"", false, 0, 0, nullptr, nullptr, 0},
+    {SEC_WEATHER, kCfgChoice, L"weatherUnit", L"Unidades",
+     L"Automático segue a região do Windows: Fahrenheit e mph onde se usa o sistema americano", L"auto", false, 0, 0, nullptr,
+     CFG_OPTS(kOptWeatherUnit)},
 
     {SEC_WORLD, kCfgGroup, L"#g.world", L"Cidades", nullptr, L"", false, 0, 0, nullptr, nullptr, 0},
     {SEC_WORLD, kCfgChoice, L"worldCity1", L"Cidade 1", L"A que aparece no tamanho pequeno", L"Pacific Standard Time", false, 0, 0,
@@ -1882,6 +1906,13 @@ static void LoadSettings() {
     s.haEntities = CfgNow(L"haEntities");
     s.showSensors = CfgInt(L"showSensors", 0, 1) != 0;
     s.fahrenheit = CfgNow(L"tempUnit") == L"f";
+    {
+        std::wstring wu = CfgNow(L"weatherUnit");
+        DWORD us = 0;  // LOCALE_IMEASURE: 0 metric, 1 the US system
+        s.weatherF = wu == L"auto" ? GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_IMEASURE | LOCALE_RETURN_NUMBER, (LPWSTR)&us,
+                                                     sizeof(us) / sizeof(WCHAR)) && us == 1
+                                   : wu == L"f";
+    }
     for (int i = 0; i < 8; i++) {
         std::wstring v = CfgNow((L"sensor" + std::to_wstring(i + 1)).c_str());
         s.sensorSlots[i] = 0;
@@ -5625,6 +5656,9 @@ static void TextWrap(const std::wstring& src, float x, float y, float w, float h
 
 static std::wstring CityName() { return g_ui.city.empty() ? T(L"Sua cidade") : g_ui.city; }
 
+// Open-Meteo answers in °C and km/h; shown in °F and mph when chosen
+static double WTemp(double c) { return g_ui.weatherF ? c * 9 / 5 + 32 : c; }
+
 static void DrawWeather(Widget* wd) {
     WeatherData w;
     {
@@ -5645,21 +5679,21 @@ static void DrawWeather(Widget* wd) {
     wchar_t buf[64];
     if (wd->size == 0) {
         Text(CityName(), 16, 14, W - 32, 20, 13, DWRITE_FONT_WEIGHT_SEMI_BOLD, Ink(1));
-        swprintf(buf, 64, L"%.0f°", w.temp);
+        swprintf(buf, 64, L"%.0f°", WTemp(w.temp));
         Text(buf, 14, 32, W - 28, 52, 40, DWRITE_FONT_WEIGHT_MEDIUM, Ink(1));
         DrawWeatherIconAt(16, 88, 26, w.code, w.day);
         Text(WeatherText(w.code), 16, 116, W - 32, 18, 12, DWRITE_FONT_WEIGHT_NORMAL, Ink(1));
-        swprintf(buf, 64, TF(L"Máx. %.0f°  Mín. %.0f°"), w.tmax, w.tmin);
+        swprintf(buf, 64, TF(L"Máx. %.0f°  Mín. %.0f°"), WTemp(w.tmax), WTemp(w.tmin));
         Text(buf, 16, 132, W - 32, 18, 12, DWRITE_FONT_WEIGHT_NORMAL, Ink(0.75f));
         return;
     }
     // Medium and large: now on top, the next hours under it
     Text(CityName(), 16, 14, W / 2, 20, 13, DWRITE_FONT_WEIGHT_SEMI_BOLD, Ink(1));
-    swprintf(buf, 64, L"%.0f°", w.temp);
+    swprintf(buf, 64, L"%.0f°", WTemp(w.temp));
     Text(buf, 14, 30, W / 2, 50, 38, DWRITE_FONT_WEIGHT_MEDIUM, Ink(1));
     DrawWeatherIconAt(W - 16 - 24, 14, 24, w.code, w.day);
     Text(WeatherText(w.code), W / 2, 44, W / 2 - 16, 18, 12, DWRITE_FONT_WEIGHT_SEMI_BOLD, Ink(1), DWRITE_TEXT_ALIGNMENT_TRAILING);
-    swprintf(buf, 64, TF(L"Máx. %.0f°  Mín. %.0f°"), w.tmax, w.tmin);
+    swprintf(buf, 64, TF(L"Máx. %.0f°  Mín. %.0f°"), WTemp(w.tmax), WTemp(w.tmin));
     Text(buf, W / 2 - 40, 62, W / 2 + 24, 18, 12, DWRITE_FONT_WEIGHT_NORMAL, Ink(0.75f), DWRITE_TEXT_ALIGNMENT_TRAILING);
     int n = std::min(w.hours, 6);
     float colW = (W - 24) / 6;
@@ -5669,7 +5703,7 @@ static void DrawWeather(Widget* wd) {
         else swprintf(buf, 64, L"%dh", w.hourOf[i]);
         Text(buf, x, 90, colW, 16, 11, DWRITE_FONT_WEIGHT_SEMI_BOLD, Ink(0.75f), DWRITE_TEXT_ALIGNMENT_CENTER);
         DrawWeatherIconAt(x + colW / 2 - 10, 108, 20, w.hourCode[i], w.hourDay[i]);
-        swprintf(buf, 64, L"%.0f°", w.hourTemp[i]);
+        swprintf(buf, 64, L"%.0f°", WTemp(w.hourTemp[i]));
         Text(buf, x, 132, colW, 18, 13, DWRITE_FONT_WEIGHT_SEMI_BOLD, Ink(1), DWRITE_TEXT_ALIGNMENT_CENTER);
     }
     if (wd->size < 2) return;
@@ -5686,7 +5720,7 @@ static void DrawWeather(Widget* wd) {
         float y = 174 + i * 32;
         Text(i == 0 ? L"Hoje" : WeekdayShort(w.dayWeekday[i]), 16, y, 60, 24, 13, DWRITE_FONT_WEIGHT_SEMI_BOLD, Ink(1));
         DrawWeatherIconAt(74, y + 2, 20, w.dayCode[i], true);
-        swprintf(buf, 64, L"%.0f°", w.dayMin[i]);
+        swprintf(buf, 64, L"%.0f°", WTemp(w.dayMin[i]));
         Text(buf, barL - 50, y, 42, 24, 13, DWRITE_FONT_WEIGHT_NORMAL, Ink(0.6f), DWRITE_TEXT_ALIGNMENT_TRAILING);
         FillRound(barL, y + 10, barR - barL, 4, 2, Ink(0.14f));
         if (hi > lo) {
@@ -5697,15 +5731,16 @@ static void DrawWeather(Widget* wd) {
                 g_t->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x0, y + 10, x1, y + 14), 2, 2), br.Get());
             }
         }
-        swprintf(buf, 64, L"%.0f°", w.dayMax[i]);
+        swprintf(buf, 64, L"%.0f°", WTemp(w.dayMax[i]));
         Text(buf, barR + 8, y, 42, 24, 13, DWRITE_FONT_WEIGHT_SEMI_BOLD, Ink(1));
     }
     if (wd->size < 3) return;
     // Extra large: four tiles with the details of now
     wchar_t v[4][32];
-    swprintf(v[0], 32, L"%.0f°", w.feels);
+    swprintf(v[0], 32, L"%.0f°", WTemp(w.feels));
     swprintf(v[1], 32, L"%.0f%%", w.humidity);
-    swprintf(v[2], 32, L"%.0f km/h", w.wind);
+    if (g_ui.weatherF) swprintf(v[2], 32, L"%.0f mph", w.wind / 1.609344);
+    else swprintf(v[2], 32, L"%.0f km/h", w.wind);
     swprintf(v[3], 32, L"%.0f%%", w.rainChance);
     PCWSTR names[4] = {L"SENSAÇÃO", L"UMIDADE", L"VENTO", L"CHANCE DE CHUVA"};
     float tw = (W - 40) / 2, th = 76, ty = 344;
@@ -9151,7 +9186,11 @@ static RECT WidgetWorkArea(HMONITOR* mon = nullptr) {
 }
 // A screen's scale: the main one keeps the system's (as always); another one may have its own
 static float MonitorScale(HMONITOR m) {
-    if (!m || m == MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY)) return GetDpiForSystem() / 96.0f;
+    // A window gets its screen's own scale only when the thread is per-monitor aware (Windhawk's process is); otherwise
+    // Windows stretches it from the system's scale, and so does the grid
+    bool perMonitor = AreDpiAwarenessContextsEqual(GetThreadDpiAwarenessContext(), DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE) ||
+                      AreDpiAwarenessContextsEqual(GetThreadDpiAwarenessContext(), DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    if (!m || !perMonitor || m == MonitorFromPoint({0, 0}, MONITOR_DEFAULTTOPRIMARY)) return GetDpiForSystem() / 96.0f;
     using GetDpiForMonitorFn = HRESULT(WINAPI*)(HMONITOR, int, UINT*, UINT*);
     static GetDpiForMonitorFn fn = [] {
         HMODULE h = LoadLibraryExW(L"shcore.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
@@ -10058,8 +10097,9 @@ static void ShowMenu(Widget* target, POINT cursor) {
     wd->w = kMenuW;
     wd->h = MenuHeight();
     MONITORINFO mi = {sizeof(mi)};
-    GetMonitorInfoW(MonitorFromPoint(cursor, MONITOR_DEFAULTTONEAREST), &mi);
-    wd->scale = GetDpiForSystem() / 96.0f;
+    HMONITOR menuMon = MonitorFromPoint(cursor, MONITOR_DEFAULTTONEAREST);
+    GetMonitorInfoW(menuMon, &mi);
+    wd->scale = MonitorScale(menuMon);  // the widgets can be on a screen with its own scale
     int pw, ph;
     WindowSize(wd, &pw, &ph);
     int m = (int)std::lround(kMargin * wd->scale);
